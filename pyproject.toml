@@ -1,0 +1,12 @@
+[project]
+name = "ludwig-regularization-and-crossvalidation"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.12"
+dependencies = [
+    "nltk>=3.4.0",
+    "pandas>=0.25.0",
+    "pyyaml>=5.0.0",
+    "torchtext==0.6.0",
+    "tqdm>=4.0.0",
+]

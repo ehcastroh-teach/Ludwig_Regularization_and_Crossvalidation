@@ -109,25 +109,28 @@ After reading learning curves, call `model.test(data_df=test_df)` on each traine
 
 ## How to Run
 
+Prerequisites: [Nix](https://nixos.org/download) with flakes enabled.
+
+This repo's Python environment is fully project-local - a `flake.nix` devShell provides Python and `uv`, and `uv` installs every dependency pinned in `pyproject.toml`/`uv.lock` into a `.venv` inside this directory. Nothing is installed system-wide, and nothing here needs to be added to `home.nix` or `configuration.nix`.
+
 ```bash
 # 1. Clone the repo
 git clone https://github.com/ehcastroh-teach/Ludwig_Regularization_and_Crossvalidation.git
 cd Ludwig_Regularization_and_Crossvalidation
 
-# 2. Create and activate a virtual environment (Python 3.6 or 3.7 required)
-python3 -m venv venv
-source venv/bin/activate       # Windows: venv\Scripts\activate
+# 2. Enter the project's dev shell - this also runs `uv sync` automatically
+# the first time, creating .venv with every pinned dependency installed
+nix develop
 
-# 3. Install dependencies
-pip install -r requirements.txt
+# 3. Open the notebook
+uv run jupyter notebook ludwig_regularization_and_crossvalidation.ipynb
 
-# 4. Open the notebook
-jupyter notebook ludwig_regularization_and_crossvalidation.ipynb
-
-# 5. Run all cells top-to-bottom (Kernel > Restart and Run All)
+# 4. Run all cells top-to-bottom (Kernel > Restart and Run All)
 ```
 
-Note: A GPU is strongly recommended. The notebook includes a GPU availability check near the top. Without a GPU, CNNRNN training will be very slow. The requirements file installs `tensorflow-gpu==1.15.2`; replace it with `tensorflow==1.15.2` if no GPU is available.
+If you don't use Nix, any Python 3.12+ environment with `uv` installed works the same way: run `uv sync` in place of `nix develop` and use the `uv run ...` commands above unchanged.
+
+Note: A GPU is strongly recommended. The notebook includes a GPU availability check near the top. Without a GPU, CNNRNN training will be very slow.
 
 ---
 
